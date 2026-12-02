@@ -34,9 +34,10 @@
   .wrap{max-width:720px;margin:0 auto}
   header{text-align:center;padding:14px 0 22px}
   .logo{
-    display:inline-flex;align-items:center;gap:10px;
-    font-size:1.55rem;font-weight:800;letter-spacing:.2px;
+    display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+    font-size:1.55rem;font-weight:800;letter-spacing:.2px;text-align:center;
   }
+  @media(max-width:480px){.logo{font-size:1.3rem}}
   .logo .mark{
     width:38px;height:38px;border-radius:11px;flex:0 0 auto;
     background:linear-gradient(135deg,var(--purple),var(--cyan));
@@ -183,7 +184,7 @@
     <p class="sub">Your payout is proportional: your XP divided by total season XP, times the prize pool.</p>
 
     <label for="yourXp">Your XP</label>
-    <input type="number" id="yourXp" value="3100" min="0" step="10" inputmode="numeric">
+    <input type="number" id="yourXp" value="4100" min="0" step="10" inputmode="numeric">
 
     <label for="totalXp">Total season XP (estimate): <span id="totalXpLabel" style="color:var(--purple2)">250,000</span></label>
     <input type="range" id="totalXp" min="50000" max="2000000" step="5000" value="250000">
@@ -233,7 +234,7 @@
   <!-- 2. XP PLANNER -->
   <section class="card" id="planner">
     <h2><span class="num">2</span> XP planner</h2>
-    <p class="sub">Tick the onboarding tasks you plan to finish. Your total feeds the calculator above. Completing every task adds a 1,000 XP bonus.</p>
+    <p class="sub">Every task starts ticked — untick any you plan to skip. Your total feeds the calculator above, and finishing all of them adds a 1,000 XP bonus.</p>
     <div id="taskList"></div>
     <div class="bonus" id="bonusBox">All onboarding tasks complete: +1,000 XP completion bonus unlocked</div>
 
@@ -401,7 +402,7 @@
   TASKS.forEach(function(t, i){
     var label = document.createElement("label");
     label.className = "task";
-    label.innerHTML = '<input type="checkbox" data-i="' + i + '"><span class="t">' + t[0] + '</span><span class="xp">+' + t[1] + ' XP</span>';
+    label.innerHTML = '<input type="checkbox" checked data-i="' + i + '"><span class="t">' + t[0] + '</span><span class="xp">+' + t[1] + ' XP</span>';
     list.appendChild(label);
   });
 
@@ -488,7 +489,7 @@
   aliasInput.addEventListener("input", renderAlias);
 
   /* init */
-  renderCalc();
+  renderPlanner();
   renderAlias();
 })();
 </script>
