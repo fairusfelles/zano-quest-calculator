@@ -4,93 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zano Quest Pool Calculator — Estimate your Season 1 payout</title>
-<meta name="description" content="Free community tool for Zano Quest: estimate your share of the 500 ZANO Season 1 prize pool, plan your XP across all onboarding tasks, and check Zano alias name format.">
+<meta name="description" content="Free community tool for Zano Quest: live ZANO price, estimate your share of the 500 ZANO Season 1 prize pool, plan your XP and pace, check alias availability on-chain, and fix mobile wallet connect failures.">
 <style>
   :root{
-    --bg:#070b24;
-    --bg2:#0b1136;
-    --card:#111842;
-    --card2:#161e52;
-    --line:#26307a;
-    --text:#eef0ff;
-    --muted:#a7aede;
-    --purple:#8b5cf6;
-    --purple2:#a78bfa;
-    --cyan:#38bdf8;
-    --green:#34d399;
-    --red:#fb7185;
-    --amber:#fbbf24;
-    --radius:16px;
+    --bg:#070b24; --bg2:#0b1136; --card:#111842; --card2:#161e52; --line:#26307a;
+    --text:#eef0ff; --muted:#a7aede; --purple:#8b5cf6; --purple2:#a78bfa;
+    --cyan:#38bdf8; --green:#34d399; --red:#fb7185; --amber:#fbbf24; --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:radial-gradient(1200px 600px at 50% -10%,#1b2566 0%,var(--bg) 55%) fixed,var(--bg);
-    color:var(--text);
-    line-height:1.55;
-    padding:20px 14px 40px;
+    color:var(--text); line-height:1.55; padding:20px 14px 40px;
   }
   .wrap{max-width:720px;margin:0 auto}
-  header{text-align:center;padding:14px 0 22px}
-  .logo{
-    display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
-    font-size:1.55rem;font-weight:800;letter-spacing:.2px;text-align:center;
-  }
+  header{text-align:center;padding:14px 0 22px;position:relative}
+  .logo{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:1.55rem;font-weight:800;letter-spacing:.2px;text-align:center}
   @media(max-width:480px){.logo{font-size:1.3rem}}
-  .logo .mark{
-    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
-    background:linear-gradient(135deg,var(--purple),var(--cyan));
-    display:flex;align-items:center;justify-content:center;
-    font-size:1.15rem;font-weight:900;color:#fff;
-  }
+  .logo .mark{width:38px;height:38px;border-radius:11px;flex:0 0 auto;background:linear-gradient(135deg,var(--purple),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;color:#fff}
   .logo .q{color:var(--purple2)}
   header p{color:var(--muted);margin-top:8px;font-size:.98rem}
-  .season-pill{
-    display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;
-    background:rgba(139,92,246,.16);border:1px solid var(--line);
-    color:var(--purple2);font-size:.85rem;font-weight:600;
-  }
-  section.card{
-    background:linear-gradient(180deg,var(--card2),var(--card));
-    border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px 18px;margin-bottom:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
-  }
+  .season-pill{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid var(--line);color:var(--purple2);font-size:.85rem;font-weight:600}
+  .lang-toggle{position:absolute;top:0;right:0;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  @media(max-width:480px){.lang-toggle{position:static;margin:0 auto 12px;width:fit-content} header{padding-top:2px}}
+  .lang-toggle button{padding:6px 12px;background:#0a1030;color:var(--muted);border:none;cursor:pointer;font-weight:700;font-size:.82rem}
+  .lang-toggle button.active{background:var(--purple);color:#fff}
+  .live-pill{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:6px 14px;border-radius:999px;background:rgba(52,211,153,.10);border:1px solid var(--green);color:var(--green);font-size:.85rem;font-weight:700}
+  .live-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .live-pill .chg.neg{color:var(--red)} .live-pill .chg.pos{color:var(--green)}
+  section.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   h2{font-size:1.15rem;margin-bottom:4px;display:flex;align-items:center;gap:9px}
-  h2 .num{
-    width:26px;height:26px;border-radius:8px;flex:0 0 auto;
-    background:linear-gradient(135deg,var(--purple),#6d28d9);
-    display:inline-flex;align-items:center;justify-content:center;
-    font-size:.85rem;font-weight:800;color:#fff;
-  }
+  h2 .num{width:26px;height:26px;border-radius:8px;flex:0 0 auto;background:linear-gradient(135deg,var(--purple),#6d28d9);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff}
   .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
   label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin:14px 0 6px}
   label:first-of-type{margin-top:0}
-  input[type=number],input[type=text],select{
-    width:100%;padding:12px 14px;border-radius:12px;
-    background:#0a1030;border:1px solid var(--line);
-    color:var(--text);font-size:1rem;outline:none;
-  }
-  input:focus,select:focus{border-color:var(--purple)}
+  input[type=number],input[type=text],select,textarea{width:100%;padding:12px 14px;border-radius:12px;background:#0a1030;border:1px solid var(--line);color:var(--text);font-size:1rem;outline:none;font-family:inherit}
+  textarea{min-height:96px;resize:vertical;font-size:.92rem}
+  input:focus,select:focus,textarea:focus{border-color:var(--purple)}
   input[type=range]{width:100%;accent-color:var(--purple);height:28px}
   .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .presets button{
-    flex:1;min-width:70px;padding:9px 6px;border-radius:10px;cursor:pointer;
-    background:#0a1030;border:1px solid var(--line);color:var(--muted);
-    font-size:.88rem;font-weight:600;
-  }
+  .presets button{flex:1;min-width:70px;padding:9px 6px;border-radius:10px;cursor:pointer;background:#0a1030;border:1px solid var(--line);color:var(--muted);font-size:.88rem;font-weight:600}
   .presets button.active{background:var(--purple);border-color:var(--purple);color:#fff}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:480px){.grid2{grid-template-columns:1fr}}
-  .results{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;
-  }
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
   @media(max-width:480px){.results{grid-template-columns:1fr}}
-  .result{
-    background:#0a1030;border:1px solid var(--line);border-radius:14px;
-    padding:14px 10px;text-align:center;
-  }
+  .result{background:#0a1030;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
   .result .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
   .result .v{font-size:1.3rem;font-weight:800;margin-top:4px}
   .result.main{border-color:var(--purple);background:rgba(139,92,246,.12)}
@@ -100,44 +61,28 @@
   th:first-child,td:first-child{text-align:left}
   th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
   tr.hl td{background:rgba(139,92,246,.14);font-weight:700}
+  tr.me td{background:rgba(52,211,153,.12);font-weight:700}
   .note{font-size:.82rem;color:var(--muted);margin-top:10px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--purple),#6d28d9);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;text-align:center}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#0a1030;border:1px solid var(--line);color:var(--muted)}
+  .btn.small{padding:7px 12px;font-size:.85rem;border-radius:9px}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-row .btn{flex:1;min-width:150px}
   /* planner */
-  .task{
-    display:flex;align-items:center;gap:12px;padding:11px 12px;
-    border:1px solid var(--line);border-radius:12px;margin-bottom:8px;
-    background:#0a1030;cursor:pointer;
-  }
+  .task{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#0a1030;cursor:pointer}
   .task input{width:20px;height:20px;accent-color:var(--purple);flex:0 0 auto;cursor:pointer}
   .task .t{flex:1;font-size:.95rem}
   .task .xp{font-weight:800;color:var(--purple2);white-space:nowrap}
   .task.done{border-color:var(--purple);background:rgba(139,92,246,.10)}
   .task.done .t{color:var(--muted)}
-  .bonus{
-    display:none;margin-top:10px;padding:12px;border-radius:12px;
-    background:rgba(52,211,153,.12);border:1px solid var(--green);
-    color:var(--green);font-weight:700;text-align:center;
-  }
+  .bonus{display:none;margin-top:10px;padding:12px;border-radius:12px;background:rgba(52,211,153,.12);border:1px solid var(--green);color:var(--green);font-weight:700;text-align:center}
   .bonus.show{display:block}
-  .total-bar{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-    margin-top:14px;padding:14px;border-radius:12px;
-    background:rgba(139,92,246,.14);border:1px solid var(--purple);
-    font-weight:800;font-size:1.02rem;flex-wrap:wrap;
-  }
+  .total-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:14px;border-radius:12px;background:rgba(139,92,246,.14);border:1px solid var(--purple);font-weight:800;font-size:1.02rem;flex-wrap:wrap}
   .total-bar .big{color:var(--purple2);font-size:1.25rem}
-  .btn{
-    display:inline-block;padding:11px 18px;border-radius:12px;border:none;cursor:pointer;
-    background:linear-gradient(135deg,var(--purple),#6d28d9);color:#fff;
-    font-weight:700;font-size:.95rem;text-decoration:none;text-align:center;
-  }
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{background:#0a1030;border:1px solid var(--line);color:var(--muted)}
-  /* alias checker */
-  .alias-preview{
-    font-size:1.25rem;font-weight:800;text-align:center;padding:14px;
-    background:#0a1030;border:1px dashed var(--line);border-radius:12px;margin-top:12px;
-    word-break:break-all;
-  }
+  /* alias */
+  .alias-preview{font-size:1.25rem;font-weight:800;text-align:center;padding:14px;background:#0a1030;border:1px dashed var(--line);border-radius:12px;margin-top:12px;word-break:break-all}
   .alias-preview span{color:var(--purple2)}
   .rule{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
   .rule:last-child{border-bottom:none}
@@ -150,6 +95,23 @@
   .verdict.ok{display:block;background:rgba(52,211,153,.12);border:1px solid var(--green);color:var(--green)}
   .verdict.bad{display:block;background:rgba(251,113,133,.10);border:1px solid var(--red);color:var(--red)}
   .verdict.premium{display:block;background:rgba(251,191,36,.10);border:1px solid var(--amber);color:var(--amber)}
+  .verdict.info{display:block;background:rgba(56,189,248,.10);border:1px solid var(--cyan);color:var(--cyan)}
+  .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .sugg .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 10px 8px 13px;border-radius:999px;background:#0a1030;border:1px solid var(--line);font-weight:700;font-size:.92rem}
+  .sugg .chip button{padding:4px 10px;border-radius:999px;border:1px solid var(--purple);background:rgba(139,92,246,.16);color:var(--purple2);font-weight:700;cursor:pointer;font-size:.8rem}
+  /* guide */
+  .step{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#6d28d9);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;margin-top:2px}
+  .step h3{font-size:.98rem;margin-bottom:3px}
+  .step p{font-size:.92rem;color:var(--text)}
+  .step .fail{margin-top:7px;padding:9px 11px;border-radius:10px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.4);font-size:.87rem}
+  .step .fail b{color:var(--amber)}
+  /* countdown */
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  .cd{background:#0a1030;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+  .cd .v{font-size:1.5rem;font-weight:900;color:var(--purple2)}
+  .cd .k{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
   /* facts */
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:480px){.facts{grid-template-columns:1fr}}
@@ -159,35 +121,39 @@
   .fact .d{font-size:.83rem;color:var(--muted)}
   .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .links a{flex:1;min-width:150px}
+  .parsed{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .parsed .chip{padding:5px 11px;border-radius:999px;background:rgba(139,92,246,.14);border:1px solid var(--line);font-size:.85rem;font-weight:700}
   footer{text-align:center;color:var(--muted);font-size:.83rem;padding:10px 6px 0}
   footer a{color:var(--purple2)}
-  .toast{
-    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);
-    background:var(--purple);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;
-    transition:transform .25s ease;z-index:50;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.4);
-  }
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--purple);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;transition:transform .25s ease;z-index:50;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  canvas#shareCanvas{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="logo"><span class="mark">Z</span> Zano Quest <span class="q">Pool Calculator</span></div>
-    <p>Estimate your share of the Season 1 prize pool, plan your XP, and check your alias name format.</p>
-    <span class="season-pill">Season 1 &middot; 500 ZANO pool &middot; closes Dec 31, 2026, 16:04 UTC</span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="langEn" class="active">EN</button>
+      <button type="button" id="langId">ID</button>
+    </div>
+    <div class="logo"><span class="mark">Z</span> Zano Quest <span class="q" data-i18n="title2">Pool Calculator</span></div>
+    <p data-i18n="tagline">Estimate your share of the Season 1 prize pool, plan your XP and pace, check alias availability on-chain, and fix mobile wallet connect failures.</p>
+    <span class="season-pill" data-i18n="seasonPill">Season 1 · 500 ZANO pool · closes Dec 31, 2026, 16:04 UTC</span>
+    <div><span class="live-pill" id="pricePill" style="display:none"><span class="dot"></span><span id="pricePillText"></span></span></div>
   </header>
 
   <!-- 1. CALCULATOR -->
   <section class="card" id="calc">
-    <h2><span class="num">1</span> Pool share calculator</h2>
-    <p class="sub">Your payout is proportional: your XP divided by total season XP, times the prize pool.</p>
+    <h2><span class="num">1</span> <span data-i18n="calcTitle">Pool share calculator</span></h2>
+    <p class="sub" data-i18n="calcSub">Your payout is proportional: your XP divided by total season XP, times the prize pool. The ZANO price below fills in live from the Zano explorer when available.</p>
 
-    <label for="yourXp">Your XP</label>
+    <label for="yourXp" data-i18n="yourXp">Your XP</label>
     <input type="number" id="yourXp" value="4100" min="0" step="10" inputmode="numeric">
 
-    <label for="totalXp">Total season XP (estimate): <span id="totalXpLabel" style="color:var(--purple2)">250,000</span></label>
-    <input type="range" id="totalXp" min="50000" max="2000000" step="5000" value="250000">
+    <label for="totalXp"><span data-i18n="totalXp">Total season XP (estimate)</span>: <span id="totalXpLabel" style="color:var(--purple2)">250,000</span></label>
+    <input type="range" id="totalXp" min="10000" max="2000000" step="5000" value="250000">
     <div class="presets" id="presets">
       <button type="button" data-v="100000">100k</button>
       <button type="button" data-v="250000" class="active">250k</button>
@@ -197,138 +163,443 @@
 
     <div class="grid2">
       <div>
-        <label for="pool">Prize pool (ZANO)</label>
+        <label for="pool" data-i18n="pool">Prize pool (ZANO)</label>
         <input type="number" id="pool" value="500" min="0" step="10" inputmode="decimal">
       </div>
       <div>
-        <label for="price">ZANO price (USD)</label>
+        <label for="price"><span data-i18n="price">ZANO price (USD)</span> <span id="priceLiveTag" style="color:var(--green);font-weight:700"></span></label>
         <input type="number" id="price" value="3.30" min="0" step="0.01" inputmode="decimal">
       </div>
     </div>
 
     <div class="results">
-      <div class="result">
-        <div class="k">Your share</div>
-        <div class="v" id="sharePct">—</div>
-      </div>
-      <div class="result main">
-        <div class="k">Your payout</div>
-        <div class="v" id="payoutZano">—</div>
-      </div>
-      <div class="result">
-        <div class="k">USD value</div>
-        <div class="v" id="payoutUsd">—</div>
-      </div>
+      <div class="result"><div class="k" data-i18n="yourShare">Your share</div><div class="v" id="sharePct">—</div></div>
+      <div class="result main"><div class="k" data-i18n="yourPayout">Your payout</div><div class="v" id="payoutZano">—</div></div>
+      <div class="result"><div class="k" data-i18n="usdValue">USD value</div><div class="v" id="payoutUsd">—</div></div>
     </div>
 
     <table>
-      <thead><tr><th>If total XP ends at</th><th>Share</th><th>Payout</th><th>USD</th></tr></thead>
+      <thead><tr><th data-i18n="ifTotal">If total XP ends at</th><th data-i18n="share">Share</th><th data-i18n="payout">Payout</th><th>USD</th></tr></thead>
       <tbody id="presetTable"></tbody>
     </table>
-    <p class="note">Total season XP is unknown until contributions close on Dec 31, 2026 at 16:04 UTC. Use the presets to see a range of outcomes. Early in the season the leaderboard is small, so totals may stay modest — but they grow as more people join.</p>
-    <div style="margin-top:14px;text-align:center">
-      <button class="btn ghost" id="copyBtn" type="button">Copy my estimate</button>
+    <p class="note" data-i18n="calcNote">Total season XP is unknown until contributions close on Dec 31, 2026 at 16:04 UTC. Use the presets — or the leaderboard estimator below — to ground the range.</p>
+    <div class="btn-row">
+      <button class="btn ghost" id="copyBtn" type="button" data-i18n="copyEstimate">Copy my estimate</button>
+      <button class="btn" id="shareBtn" type="button" data-i18n="shareCard">Download share card (PNG)</button>
+    </div>
+    <p class="note" data-i18n="shareNote">The share card is a 1200×630 image of your estimate, ready to attach to an X post.</p>
+  </section>
+
+  <!-- 2. LEADERBOARD ESTIMATOR -->
+  <section class="card" id="leaderboard">
+    <h2><span class="num">2</span> <span data-i18n="lbTitle">Leaderboard &amp; total-XP estimator</span></h2>
+    <p class="sub" data-i18n="lbSub">The quest backend requires sign-in, so there is no public live feed. Below is the public snapshot from the quest landing page, plus a paste helper: copy leaderboard rows from the site and the tool estimates the visible total and your rank.</p>
+
+    <table>
+      <thead><tr><th>#</th><th data-i18n="lbUser">User</th><th>XP</th></tr></thead>
+      <tbody id="snapshotTable"></tbody>
+    </table>
+    <p class="note"><span data-i18n="snapshotNote">Public snapshot from quest.zano.org, Dec 2, 2026 (top 5 only).</span> <a href="https://quest.zano.org/leaderboard" target="_blank" rel="noopener" style="color:var(--purple2)" data-i18n="seeLive">See the live leaderboard</a></p>
+
+    <label for="pasteBox" data-i18n="pasteLabel">Paste leaderboard rows (one per line, XP numbers are picked out automatically)</label>
+    <textarea id="pasteBox" placeholder="@keemdhk 4,500 XP&#10;@numeris24 4,400 XP&#10;@maximiliam_ids 2,625 XP"></textarea>
+    <div class="btn-row">
+      <button class="btn" id="parseBtn" type="button" data-i18n="parseBtn">Estimate from pasted rows</button>
+      <button class="btn ghost" id="useSnapshotBtn" type="button" data-i18n="useSnapshot">Use snapshot top 5</button>
+    </div>
+    <div class="parsed" id="parsedChips"></div>
+    <div id="lbResults" style="display:none">
+      <div class="results">
+        <div class="result"><div class="k" data-i18n="visibleTotal">Visible total (floor)</div><div class="v" id="lbFloor">—</div></div>
+        <div class="result main"><div class="k" data-i18n="yourRank">Your rank among pasted</div><div class="v" id="lbRank">—</div></div>
+        <div class="result"><div class="k" data-i18n="entries">Entries parsed</div><div class="v" id="lbCount">—</div></div>
+      </div>
+      <p class="note" data-i18n="lbNote">The visible total is a floor: the real season total includes everyone below the pasted rows and grows until Dec 31. Pick a scenario to feed the calculator:</p>
+      <div class="presets" id="lbScenarios">
+        <button type="button" data-mult="1">×1 floor</button>
+        <button type="button" data-mult="2">×2</button>
+        <button type="button" data-mult="4">×4</button>
+        <button type="button" data-mult="8">×8</button>
+      </div>
     </div>
   </section>
 
-  <!-- 2. XP PLANNER -->
+  <!-- 3. XP PLANNER -->
   <section class="card" id="planner">
-    <h2><span class="num">2</span> XP planner</h2>
-    <p class="sub">Every task starts ticked — untick any you plan to skip. Your total feeds the calculator above, and finishing all of them adds a 1,000 XP bonus.</p>
+    <h2><span class="num">3</span> <span data-i18n="planTitle">XP planner</span></h2>
+    <p class="sub" data-i18n="planSub">Every task starts ticked — untick any you plan to skip. Your total feeds the calculator above, and finishing all of them adds a 1,000 XP bonus.</p>
     <div id="taskList"></div>
-    <div class="bonus" id="bonusBox">All onboarding tasks complete: +1,000 XP completion bonus unlocked</div>
+    <div class="bonus" id="bonusBox" data-i18n="bonus">All onboarding tasks complete: +1,000 XP completion bonus unlocked</div>
 
-    <label for="followerTier">Content XP estimator — your follower tier</label>
+    <label for="followerTier" data-i18n="followerTier">Content XP estimator — your follower tier</label>
     <select id="followerTier">
-      <option value="1">Bronze (0–1,000 followers) ×1</option>
+      <option value="1">Bronze (0–1,000) ×1</option>
       <option value="1.5">Silver (1,000–10,000) ×1.5</option>
       <option value="2">Gold (10,000–100,000) ×2</option>
       <option value="3">Platinum (100,000+) ×3</option>
     </select>
-    <label for="contentTier">Content quality tier</label>
+    <label for="contentTier" data-i18n="contentTier">Content quality tier</label>
     <select id="contentTier">
-      <option value="50">Basic post — 50 XP</option>
-      <option value="150">Good post — 150 XP</option>
+      <option value="50">Basic — 50 XP</option>
+      <option value="150">Good — 150 XP</option>
       <option value="500">Excellent — 500 XP</option>
-      <option value="1000">High-Impact — 800–1,500 XP (uses 1,000 midpoint)</option>
+      <option value="1000">High-Impact — 800–1,500 XP</option>
     </select>
     <div class="results">
-      <div class="result"><div class="k">Per post</div><div class="v" id="xpPerPost">—</div></div>
-      <div class="result"><div class="k">5 posts</div><div class="v" id="xp5">—</div></div>
-      <div class="result"><div class="k">10 / 20 posts</div><div class="v" id="xp1020">—</div></div>
+      <div class="result"><div class="k" data-i18n="perPost">Per post</div><div class="v" id="xpPerPost">—</div></div>
+      <div class="result"><div class="k" data-i18n="fivePosts">5 posts</div><div class="v" id="xp5">—</div></div>
+      <div class="result"><div class="k" data-i18n="tenTwenty">10 / 20 posts</div><div class="v" id="xp1020">—</div></div>
     </div>
-    <label for="postCount">Posts you plan to submit (added to your total)</label>
+    <label for="postCount" data-i18n="postCount">Posts you plan to submit (added to your total)</label>
     <input type="number" id="postCount" value="0" min="0" max="200" step="1" inputmode="numeric">
-    <p class="note">Content XP is graded by human reviewers and multiplied by your follower tier. Daily submission caps apply by tier (Bronze 5/day). Rejected posts earn nothing, so fewer, better posts beat spam.</p>
+    <p class="note" data-i18n="contentNote">Content XP is graded by human reviewers and multiplied by your follower tier. Daily submission caps apply by tier (Bronze 5/day). Rejected posts earn nothing, so fewer, better posts beat spam. Ecosystem contributions (tools, scripts, integrations) pay 3,000–5,000 XP.</p>
 
     <div class="total-bar">
-      <span>Your planned XP</span>
+      <span data-i18n="plannedXp">Your planned XP</span>
       <span class="big" id="plannerTotal">0 XP</span>
     </div>
   </section>
 
-  <!-- 3. ALIAS CHECKER -->
+  <!-- 4. PACE PLANNER -->
+  <section class="card" id="pace">
+    <h2><span class="num">4</span> <span data-i18n="paceTitle">Pace planner</span></h2>
+    <p class="sub" data-i18n="paceSub">Contributions close Dec 31, 2026 at 16:04 UTC. Set a payout target and see the XP pace it takes from today.</p>
+    <div class="countdown">
+      <div class="cd"><div class="v" id="cdD">—</div><div class="k" data-i18n="days">Days</div></div>
+      <div class="cd"><div class="v" id="cdH">—</div><div class="k" data-i18n="hours">Hours</div></div>
+      <div class="cd"><div class="v" id="cdM">—</div><div class="k" data-i18n="mins">Minutes</div></div>
+      <div class="cd"><div class="v" id="cdS">—</div><div class="k" data-i18n="secs">Seconds</div></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label for="targetZano" data-i18n="targetZano">Target payout (ZANO)</label>
+        <input type="number" id="targetZano" value="10" min="0" step="0.5" inputmode="decimal">
+      </div>
+      <div>
+        <label for="paceTotal"><span data-i18n="paceTotal">At total season XP</span>: <span id="paceTotalLabel" style="color:var(--purple2)">250,000</span></label>
+        <input type="range" id="paceTotal" min="10000" max="2000000" step="5000" value="250000">
+      </div>
+    </div>
+    <div class="results">
+      <div class="result"><div class="k" data-i18n="requiredXp">XP required</div><div class="v" id="reqXp">—</div></div>
+      <div class="result main"><div class="k" data-i18n="perDay">XP per day from today</div><div class="v" id="xpPerDay">—</div></div>
+      <div class="result"><div class="k" data-i18n="stillNeeded">Still needed beyond plan</div><div class="v" id="stillNeeded">—</div></div>
+    </div>
+    <p class="note" id="paceVerdict"></p>
+  </section>
+
+  <!-- 5. ALIAS CHECKER + SUGGESTER + LIVE AVAILABILITY -->
   <section class="card" id="alias">
-    <h2><span class="num">3</span> Alias name checker</h2>
-    <p class="sub">Zano aliases are human-readable names like @yourname. Check your idea against the format rules before you register.</p>
-    <label for="aliasInput">Desired alias (without the @)</label>
+    <h2><span class="num">5</span> <span data-i18n="aliasTitle">Alias checker &amp; suggester</span></h2>
+    <p class="sub" data-i18n="aliasSub">Zano aliases are human-readable names like @yourname. Check the format, get valid alternatives if needed, and verify on-chain availability live via the Zano explorer API.</p>
+    <label for="aliasInput" data-i18n="aliasLabel">Desired alias (without the @)</label>
     <input type="text" id="aliasInput" placeholder="e.g. mahrusfelles" autocomplete="off" autocapitalize="none" spellcheck="false">
     <div class="alias-preview">@<span id="aliasPreview">yourname</span></div>
     <div id="aliasRules" style="margin-top:14px"></div>
     <div class="verdict" id="aliasVerdict"></div>
-    <p class="note">This checks format only — it cannot tell you if a name is already taken on-chain. Registration costs the flat network fee of 0.01 ZANO, is permanent, and each wallet can hold one alias. The Register alias quest pays +300 XP.</p>
+    <div id="suggWrap" style="display:none">
+      <label data-i18n="suggLabel">Valid alternatives — tap to copy</label>
+      <div class="sugg" id="suggList"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="checkAvailBtn" type="button" data-i18n="checkAvail">Check on-chain availability (live)</button>
+    </div>
+    <div class="verdict" id="availVerdict"></div>
+    <p class="note" data-i18n="aliasNote">Availability is checked against the public alias registry on the Zano explorer (binary search over the sorted registry). Registration costs the flat 0.01 ZANO fee, is permanent, and each wallet can hold one alias. The Register alias quest pays +300 XP. Final confirmation always happens in your wallet.</p>
   </section>
 
-  <!-- 4. FACTS -->
+  <!-- 6. MOBILE CONNECT RESCUE -->
+  <section class="card" id="rescue">
+    <h2><span class="num">6</span> <span data-i18n="rescueTitle">Mobile Connect Rescue</span></h2>
+    <p class="sub" data-i18n="rescueSub">Wallet connect failing on your phone with "Failed to connect the wallet"? This is the exact sequence that fixes it, with the common failure at each step.</p>
+    <div id="guideSteps"></div>
+    <p class="note" data-i18n="rescueNote">Signing a message proves the wallet is yours — it never moves funds. Never share your seed phrase with anyone, including support accounts.</p>
+  </section>
+
+  <!-- 7. FACTS -->
   <section class="card" id="facts">
-    <h2><span class="num">4</span> Season 1 facts</h2>
-    <p class="sub">The numbers behind the calculator.</p>
+    <h2><span class="num">7</span> <span data-i18n="factsTitle">Season 1 facts</span></h2>
+    <p class="sub" data-i18n="factsSub">The numbers behind the calculator, with live network stats from the Zano explorer.</p>
     <div class="facts">
-      <div class="fact"><div class="k">Prize pool</div><div class="v">500 ZANO</div><div class="d">Season 1 total, split proportionally by XP contributed.</div></div>
-      <div class="fact"><div class="k">Contributions close</div><div class="v">Dec 31, 2026</div><div class="d">16:04 UTC — the last moment to add XP to this season.</div></div>
-      <div class="fact"><div class="k">Network fee</div><div class="v">0.01 ZANO flat</div><div class="d">Every on-chain action costs the same flat fee, and 100% of fees are burned.</div></div>
-      <div class="fact"><div class="k">Alias registration</div><div class="v">0.01 ZANO</div><div class="d">One alias per wallet, 6–25 characters, permanent.</div></div>
-      <div class="fact"><div class="k">Confidential Asset creation</div><div class="v">0.01 ZANO</div><div class="d">Minting your own private asset costs the same flat fee. Quest pays +450 XP.</div></div>
-      <div class="fact"><div class="k">Full onboarding</div><div class="v">4,100 XP</div><div class="d">3,100 XP from all tasks plus the 1,000 XP completion bonus.</div></div>
+      <div class="fact"><div class="k" data-i18n="fPool">Prize pool</div><div class="v">500 ZANO</div><div class="d" data-i18n="fPoolD">Season 1 total, split proportionally by XP contributed.</div></div>
+      <div class="fact"><div class="k" data-i18n="fClose">Contributions close</div><div class="v">Dec 31, 2026</div><div class="d" data-i18n="fCloseD">16:04 UTC — the last moment to add XP to this season.</div></div>
+      <div class="fact"><div class="k" data-i18n="fFee">Network fee</div><div class="v">0.01 ZANO flat</div><div class="d" data-i18n="fFeeD">Every on-chain action costs the same flat fee, and 100% of fees are burned.</div></div>
+      <div class="fact"><div class="k" data-i18n="fAlias">Alias registration</div><div class="v">0.01 ZANO</div><div class="d" data-i18n="fAliasD">One alias per wallet, 6–25 characters, permanent.</div></div>
+      <div class="fact"><div class="k" data-i18n="fAsset">Confidential Asset creation</div><div class="v">0.01 ZANO</div><div class="d" data-i18n="fAssetD">Minting your own private asset costs the same flat fee. Quest pays +450 XP.</div></div>
+      <div class="fact"><div class="k" data-i18n="fOnboard">Full onboarding</div><div class="v">4,100 XP</div><div class="d" data-i18n="fOnboardD">3,100 XP from all tasks plus the 1,000 XP completion bonus.</div></div>
+      <div class="fact"><div class="k" data-i18n="fHeight">Block height (live)</div><div class="v" id="statHeight">—</div><div class="d" data-i18n="fHeightD">From the Zano explorer API, refreshed on load.</div></div>
+      <div class="fact"><div class="k" data-i18n="fAliases">Aliases registered (live)</div><div class="v" id="statAliases">—</div><div class="d" data-i18n="fAliasesD">Total names in the on-chain alias registry.</div></div>
     </div>
     <div class="links">
-      <a class="btn" href="https://quest.zano.org" target="_blank" rel="noopener">Open Zano Quest</a>
-      <a class="btn ghost" href="https://docs.zano.org" target="_blank" rel="noopener">Read the Zano docs</a>
+      <a class="btn" href="https://quest.zano.org" target="_blank" rel="noopener" data-i18n="openQuest">Open Zano Quest</a>
+      <a class="btn ghost" href="https://docs.zano.org" target="_blank" rel="noopener" data-i18n="readDocs">Read the Zano docs</a>
+      <a class="btn ghost" href="https://explorer.zano.org" target="_blank" rel="noopener" data-i18n="openExplorer">Zano explorer</a>
     </div>
   </section>
 
   <footer>
-    Built for the Zano Quest community. Not affiliated with the Zano team. Estimates only — actual payout depends on final total XP.<br>
-    Free and open source (MIT) — <a href="https://github.com/fairusfelles/zano-quest-calculator" target="_blank" rel="noopener">view the code on GitHub</a>.
+    <span data-i18n="footer1">Built for the Zano Quest community. Not affiliated with the Zano team. Estimates only — actual payout depends on final total XP.</span><br>
+    <span data-i18n="footer2">Free and open source (MIT)</span> — <a href="https://github.com/fairusfelles/zano-quest-calculator" target="_blank" rel="noopener" data-i18n="viewCode">view the code on GitHub</a>.
   </footer>
 </div>
 
 <div class="toast" id="toast">Copied</div>
+<canvas id="shareCanvas" width="1200" height="630"></canvas>
 
 <script>
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var fmt = function(n, d){
-    return n.toLocaleString("en-US", {minimumFractionDigits: d||0, maximumFractionDigits: d||0});
+  var fmt = function(n, d){ return n.toLocaleString("en-US", {minimumFractionDigits: d||0, maximumFractionDigits: d||0}); };
+
+  /* ================= i18n ================= */
+  var LANG = "en";
+  try { LANG = localStorage.getItem("zqc-lang") || "en"; } catch(e){}
+  var I18N = {
+    en: {
+      title2:"Pool Calculator",
+      tagline:"Estimate your share of the Season 1 prize pool, plan your XP and pace, check alias availability on-chain, and fix mobile wallet connect failures.",
+      seasonPill:"Season 1 · 500 ZANO pool · closes Dec 31, 2026, 16:04 UTC",
+      calcTitle:"Pool share calculator",
+      calcSub:"Your payout is proportional: your XP divided by total season XP, times the prize pool. The ZANO price below fills in live from the Zano explorer when available.",
+      yourXp:"Your XP", totalXp:"Total season XP (estimate)", pool:"Prize pool (ZANO)", price:"ZANO price (USD)",
+      yourShare:"Your share", yourPayout:"Your payout", usdValue:"USD value",
+      ifTotal:"If total XP ends at", share:"Share", payout:"Payout",
+      calcNote:"Total season XP is unknown until contributions close on Dec 31, 2026 at 16:04 UTC. Use the presets — or the leaderboard estimator below — to ground the range.",
+      copyEstimate:"Copy my estimate", shareCard:"Download share card (PNG)",
+      shareNote:"The share card is a 1200×630 image of your estimate, ready to attach to an X post.",
+      lbTitle:"Leaderboard & total-XP estimator",
+      lbSub:"The quest backend requires sign-in, so there is no public live feed. Below is the public snapshot from the quest landing page, plus a paste helper: copy leaderboard rows from the site and the tool estimates the visible total and your rank.",
+      lbUser:"User", youLabel:"You", snapshotNote:"Public snapshot from quest.zano.org, Dec 2, 2026 (top 5 only).", seeLive:"See the live leaderboard",
+      pasteLabel:"Paste leaderboard rows (one per line, XP numbers are picked out automatically)",
+      parseBtn:"Estimate from pasted rows", useSnapshot:"Use snapshot top 5",
+      visibleTotal:"Visible total (floor)", yourRank:"Your rank among pasted", entries:"Entries parsed",
+      lbNote:"The visible total is a floor: the real season total includes everyone below the pasted rows and grows until Dec 31. Pick a scenario to feed the calculator:",
+      planTitle:"XP planner",
+      planSub:"Every task starts ticked — untick any you plan to skip. Your total feeds the calculator above, and finishing all of them adds a 1,000 XP bonus.",
+      bonus:"All onboarding tasks complete: +1,000 XP completion bonus unlocked",
+      followerTier:"Content XP estimator — your follower tier", contentTier:"Content quality tier",
+      perPost:"Per post", fivePosts:"5 posts", tenTwenty:"10 / 20 posts",
+      postCount:"Posts you plan to submit (added to your total)",
+      contentNote:"Content XP is graded by human reviewers and multiplied by your follower tier. Daily submission caps apply by tier (Bronze 5/day). Rejected posts earn nothing, so fewer, better posts beat spam. Ecosystem contributions (tools, scripts, integrations) pay 3,000–5,000 XP.",
+      plannedXp:"Your planned XP",
+      paceTitle:"Pace planner",
+      paceSub:"Contributions close Dec 31, 2026 at 16:04 UTC. Set a payout target and see the XP pace it takes from today.",
+      days:"Days", hours:"Hours", mins:"Minutes", secs:"Seconds",
+      targetZano:"Target payout (ZANO)", paceTotal:"At total season XP",
+      requiredXp:"XP required", perDay:"XP per day from today", stillNeeded:"Still needed beyond plan",
+      paceOk:"Your current plan already covers this target at this scenario. Anything extra is buffer against a bigger final total.",
+      paceHard:"That pace is steep. Full onboarding is 4,100 XP one-time; beyond that you need content or an ecosystem contribution (3,000–5,000 XP) to move faster.",
+      paceMid:"Doable: finish onboarding first (big one-time XP), then keep a steady content rhythm. Review takes about 5 working days, so submit early.",
+      paceClosed:"Contributions for Season 1 are closed. These numbers now describe the final split.",
+      aliasTitle:"Alias checker & suggester",
+      aliasSub:"Zano aliases are human-readable names like @yourname. Check the format, get valid alternatives if needed, and verify on-chain availability live via the Zano explorer API.",
+      aliasLabel:"Desired alias (without the @)",
+      suggLabel:"Valid alternatives — tap to copy",
+      checkAvail:"Check on-chain availability (live)",
+      aliasNote:"Availability is checked against the public alias registry on the Zano explorer (binary search over the sorted registry). Registration costs the flat 0.01 ZANO fee, is permanent, and each wallet can hold one alias. The Register alias quest pays +300 XP. Final confirmation always happens in your wallet.",
+      rescueTitle:"Mobile Connect Rescue",
+      rescueSub:"Wallet connect failing on your phone with \"Failed to connect the wallet\"? This is the exact sequence that fixes it, with the common failure at each step.",
+      rescueNote:"Signing a message proves the wallet is yours — it never moves funds. Never share your seed phrase with anyone, including support accounts.",
+      factsTitle:"Season 1 facts",
+      factsSub:"The numbers behind the calculator, with live network stats from the Zano explorer.",
+      fPool:"Prize pool", fPoolD:"Season 1 total, split proportionally by XP contributed.",
+      fClose:"Contributions close", fCloseD:"16:04 UTC — the last moment to add XP to this season.",
+      fFee:"Network fee", fFeeD:"Every on-chain action costs the same flat fee, and 100% of fees are burned.",
+      fAlias:"Alias registration", fAliasD:"One alias per wallet, 6–25 characters, permanent.",
+      fAsset:"Confidential Asset creation", fAssetD:"Minting your own private asset costs the same flat fee. Quest pays +450 XP.",
+      fOnboard:"Full onboarding", fOnboardD:"3,100 XP from all tasks plus the 1,000 XP completion bonus.",
+      fHeight:"Block height (live)", fHeightD:"From the Zano explorer API, refreshed on load.",
+      fAliases:"Aliases registered (live)", fAliasesD:"Total names in the on-chain alias registry.",
+      openQuest:"Open Zano Quest", readDocs:"Read the Zano docs", openExplorer:"Zano explorer",
+      footer1:"Built for the Zano Quest community. Not affiliated with the Zano team. Estimates only — actual payout depends on final total XP.",
+      footer2:"Free and open source (MIT)", viewCode:"view the code on GitHub",
+      copied:"Copied", live:"LIVE", priceLive:"live",
+      ruleType:"Type a name to check it", ruleTypeD:"Aliases are 6–25 characters: lowercase letters, digits, dots and hyphens.",
+      ruleLenPremium:"Length: {n} characters — premium name", ruleLenPremiumD:"Names under 6 characters are reserved. They are issued only through Core Team giveaways or sold on the Alias Auction.",
+      ruleLenLong:"Length: {n} characters — too long", ruleLenLongD:"Aliases can be at most 25 characters. Shorten it by {x}.",
+      ruleLenOk:"Length: {n} characters", ruleLenOkD:"Within the 6–25 character limit.",
+      ruleUpper:"Contains uppercase letters", ruleUpperD:"Aliases must be all lowercase. Try: {x}",
+      ruleBad:"Contains characters that are not allowed", ruleBadD:"Only a–z, 0–9, dots and hyphens are allowed. Remove: {x}",
+      ruleCharsOk:"Characters look good", ruleCharsOkD:"Only lowercase letters, digits, dots and hyphens.",
+      ruleEndsBad:"Starts or ends with a dot or hyphen", ruleEndsBadD:"Begin and end the name with a letter or digit.",
+      ruleEndsOk:"Starts and ends cleanly", ruleEndsOkD:"First and last characters are letters or digits.",
+      ruleDouble:"Has doubled separators (.. or --)", ruleDoubleD:"Valid, but hard to read and easy to mistype. Consider a cleaner name.",
+      ruleCost:"Registration cost: 0.01 ZANO", ruleCostD:"The flat network fee. One alias per wallet, and registration is permanent.",
+      verdictPremium:"Valid format, but premium: under 6 characters means giveaway or Alias Auction only.",
+      verdictOk:"Format OK — @{name} follows the alias rules. Check availability below.",
+      verdictBad:"Not registrable yet — fix the items marked above, or pick an alternative.",
+      availChecking:"Checking the on-chain registry… ({n} lookups)",
+      availTaken:"@{name} is already registered (address {addr}…). Pick an alternative or check the Alias Auction.",
+      availFree:"@{name} was not found in the on-chain registry — it looks available. Your wallet confirms at registration.",
+      availError:"Could not reach the Zano explorer just now. Format check still applies; try availability again in a moment.",
+      availNeedFormat:"Fix the format first — availability only matters for registrable names.",
+      lbNone:"No XP values found. Paste rows that include numbers like \"4,500 XP\".",
+      lbUsed:"Total XP estimate set to {n} (×{m} of the visible floor).",
+      estText:"My Zano Quest Season 1 estimate: {xp} XP = {share}% of the pool, about {zano} ZANO (${usd}) if total season XP ends at {total}. Try the calculator: https://fairusfelles.github.io/zano-quest-calculator/",
+      cardTitle:"My Season 1 estimate", cardSub:"Zano Quest · 500 ZANO pool", cardXp:"XP", cardShare:"pool share", cardAt:"if total XP ends at", cardFoot:"fairusfelles.github.io/zano-quest-calculator",
+      tasks:[
+        "Connect your X account","What is Zano? + Quiz","Fungibility + Quiz","Opt-in privacy + Quiz","Privacy basics + Quiz",
+        "Install the wallet","Aliases + Quiz","Register your alias","Send your first transaction","Tokenomics + Quiz",
+        "Auditable wallets + Quiz","Confidential assets intro + Quiz","Mint a confidential asset","Ionic Swaps + Quiz",
+        "Complete a Zano Trade offer","Hybrid consensus + Quiz","Zarcanum + Quiz","On-chain voting + Quiz"
+      ],
+      guide:[
+        {t:"Install Zano Mobile and create a wallet", p:"Get the official Zano Mobile Wallet from the Play Store or App Store, create a new wallet, and write the seed phrase down offline.", f:"Using the Chrome extension on Android? It only bridges to a desktop wallet with RPC enabled — on a phone it will always say \"Wallet offline\". The mobile app has Companion built in; no extension needed."},
+        {t:"Wait for the wallet to sync", p:"Open the wallet and let it finish syncing (green status dot). Connect attempts during sync fail.", f:"Tapping Connect while the wallet is still syncing or locked gives an instant \"Failed to connect the wallet\". Unlock the app and wait for sync first."},
+        {t:"Open the in-app Browser", p:"Inside Zano Mobile, tap Browser and open quest.zano.org there. Sign in with X in that browser if asked.", f:"Opening the quest site in Chrome or another browser always fails — only the in-app browser carries the built-in Companion connection."},
+        {t:"Tap Connect Wallet on the Install task", p:"Go to the \"Install the wallet\" quest and press Connect Wallet.", f:"Nothing happens? Reload the page inside the in-app browser, then tap Connect again."},
+        {t:"Approve the Access Request", p:"A popup asks to see your wallet address and alias. Tap Allow — it is read-only.", f:"Dismissed the popup by accident? Reload and tap Connect again; the request reappears."},
+        {t:"Approve the sign message", p:"The wallet asks you to sign a message proving the wallet is yours. Approve it, then tap Verify on the quest page for +150 XP.", f:"Instant red \"Failed\" with no sign prompt at all? Your wallet most likely has no alias yet — Companion identity is alias-based. Do the next step, then retry from step 4."},
+        {t:"If connect still fails: register an alias first", p:"Fund the wallet with a little ZANO (the alias fee is 0.01 ZANO; about 5 ZANO covers every quest action), tap Register an alias, choose a 6–25 character name, and confirm. Wait a few confirmations (blocks are about 1 minute).", f:"Balance is 0? Alias registration needs the 0.01 ZANO fee, so send funds first. Name rejected? Use the checker above — lowercase, 6–25 characters."},
+        {t:"Retry connect and Verify", p:"Back in the in-app browser: Connect Wallet → Allow → sign → Verify. The alias, transaction, mint and trade quests now verify against this connected wallet.", f:"Still failing after alias + sync? Update the app to the latest version, restart it, and retry. If it persists, report it via the quest feedback channel — bug reports earn XP too."}
+      ]
+    },
+    id: {
+      title2:"Kalkulator Pool",
+      tagline:"Estimasi bagianmu dari prize pool Season 1, rencanakan XP dan tempo, cek ketersediaan alias on-chain, dan perbaiki kegagalan connect wallet di HP.",
+      seasonPill:"Season 1 · pool 500 ZANO · tutup 31 Des 2026, 16:04 UTC",
+      calcTitle:"Kalkulator bagian pool",
+      calcSub:"Payout-mu proporsional: XP-mu dibagi total XP season, dikali prize pool. Harga ZANO di bawah terisi live dari explorer Zano bila tersedia.",
+      yourXp:"XP kamu", totalXp:"Total XP season (estimasi)", pool:"Prize pool (ZANO)", price:"Harga ZANO (USD)",
+      yourShare:"Bagianmu", yourPayout:"Payout-mu", usdValue:"Nilai USD",
+      ifTotal:"Jika total XP berakhir di", share:"Bagian", payout:"Payout",
+      calcNote:"Total XP season belum diketahui sampai kontribusi ditutup 31 Des 2026 pukul 16:04 UTC. Pakai preset — atau estimator leaderboard di bawah — untuk meng-grounding rentangnya.",
+      copyEstimate:"Salin estimasiku", shareCard:"Unduh kartu share (PNG)",
+      shareNote:"Kartu share adalah gambar 1200×630 berisi estimasimu, siap dilampirkan ke post X.",
+      lbTitle:"Estimator leaderboard & total XP",
+      lbSub:"Backend quest butuh login, jadi tidak ada feed publik live. Di bawah ini snapshot publik dari landing page quest, plus helper paste: salin baris leaderboard dari situsnya dan tool akan mengestimasi total yang terlihat dan peringkatmu.",
+      lbUser:"Pengguna", youLabel:"Kamu", snapshotNote:"Snapshot publik dari quest.zano.org, 2 Des 2026 (top 5 saja).", seeLive:"Lihat leaderboard live",
+      pasteLabel:"Tempel baris leaderboard (satu per baris, angka XP diambil otomatis)",
+      parseBtn:"Estimasi dari baris tempelan", useSnapshot:"Pakai snapshot top 5",
+      visibleTotal:"Total terlihat (batas bawah)", yourRank:"Peringkatmu di tempelan", entries:"Entri ter-parse",
+      lbNote:"Total terlihat adalah batas bawah: total season sebenarnya mencakup semua orang di bawah baris tempelan dan terus tumbuh sampai 31 Des. Pilih skenario untuk mengisi kalkulator:",
+      planTitle:"Perencana XP",
+      planSub:"Semua task tercentang dari awal — hapus centang yang mau kamu lewati. Totalmu mengisi kalkulator di atas, dan menyelesaikan semuanya menambah bonus 1.000 XP.",
+      bonus:"Semua task onboarding selesai: bonus penyelesaian +1.000 XP terbuka",
+      followerTier:"Estimator XP konten — tier follower-mu", contentTier:"Tier kualitas konten",
+      perPost:"Per post", fivePosts:"5 post", tenTwenty:"10 / 20 post",
+      postCount:"Post yang rencananya kamu submit (ditambahkan ke total)",
+      contentNote:"XP konten dinilai reviewer manusia dan dikali tier follower. Ada cap submission harian per tier (Bronze 5/hari). Post yang ditolak tidak dapat XP, jadi sedikit tapi bagus lebih baik daripada spam. Kontribusi ekosistem (tool, script, integrasi) membayar 3.000–5.000 XP.",
+      plannedXp:"XP rencanamu",
+      paceTitle:"Perencana tempo",
+      paceSub:"Kontribusi ditutup 31 Des 2026 pukul 16:04 UTC. Tentukan target payout dan lihat tempo XP yang dibutuhkan dari hari ini.",
+      days:"Hari", hours:"Jam", mins:"Menit", secs:"Detik",
+      targetZano:"Target payout (ZANO)", paceTotal:"Pada total XP season",
+      requiredXp:"XP dibutuhkan", perDay:"XP per hari dari hari ini", stillNeeded:"Masih kurang dari rencana",
+      paceOk:"Rencanamu sekarang sudah menutup target ini pada skenario ini. Kelebihan apa pun adalah buffer terhadap total akhir yang lebih besar.",
+      paceHard:"Tempo itu berat. Onboarding penuh adalah 4.100 XP sekali jalan; di luar itu kamu butuh konten atau kontribusi ekosistem (3.000–5.000 XP) untuk bergerak lebih cepat.",
+      paceMid:"Bisa dikejar: selesaikan onboarding dulu (XP sekali-jalan besar), lalu jaga ritme konten yang stabil. Review butuh ±5 hari kerja, jadi submit lebih awal.",
+      paceClosed:"Kontribusi Season 1 sudah ditutup. Angka-angka ini sekarang menggambarkan pembagian final.",
+      aliasTitle:"Pengecek & penyaran alias",
+      aliasSub:"Alias Zano adalah nama yang mudah dibaca seperti @namamu. Cek formatnya, dapatkan alternatif valid bila perlu, dan verifikasi ketersediaan on-chain secara live lewat API explorer Zano.",
+      aliasLabel:"Alias yang diinginkan (tanpa @)",
+      suggLabel:"Alternatif valid — ketuk untuk menyalin",
+      checkAvail:"Cek ketersediaan on-chain (live)",
+      aliasNote:"Ketersediaan dicek terhadap registry alias publik di explorer Zano (binary search atas registry yang terurut). Registrasi berbiaya fee flat 0,01 ZANO, permanen, dan tiap wallet hanya bisa punya satu alias. Quest Register alias membayar +300 XP. Konfirmasi final selalu terjadi di wallet-mu.",
+      rescueTitle:"Penyelamatan Connect Mobile",
+      rescueSub:"Connect wallet di HP gagal dengan \"Failed to connect the wallet\"? Ini urutan persis yang memperbaikinya, lengkap dengan kegagalan umum di tiap langkah.",
+      rescueNote:"Sign message membuktikan wallet itu milikmu — tidak pernah memindahkan dana. Jangan pernah membagikan seed phrase ke siapa pun, termasuk akun support.",
+      factsTitle:"Fakta Season 1",
+      factsSub:"Angka-angka di balik kalkulator, dengan statistik jaringan live dari explorer Zano.",
+      fPool:"Prize pool", fPoolD:"Total Season 1, dibagi proporsional menurut XP yang dikontribusikan.",
+      fClose:"Kontribusi ditutup", fCloseD:"16:04 UTC — momen terakhir menambah XP ke season ini.",
+      fFee:"Fee jaringan", fFeeD:"Setiap aksi on-chain berbiaya fee flat yang sama, dan 100% fee dibakar.",
+      fAlias:"Registrasi alias", fAliasD:"Satu alias per wallet, 6–25 karakter, permanen.",
+      fAsset:"Pembuatan Confidential Asset", fAssetD:"Mint aset privatmu sendiri berbiaya fee flat yang sama. Quest membayar +450 XP.",
+      fOnboard:"Onboarding penuh", fOnboardD:"3.100 XP dari semua task plus bonus penyelesaian 1.000 XP.",
+      fHeight:"Tinggi blok (live)", fHeightD:"Dari API explorer Zano, diperbarui saat halaman dimuat.",
+      fAliases:"Alias terdaftar (live)", fAliasesD:"Total nama di registry alias on-chain.",
+      openQuest:"Buka Zano Quest", readDocs:"Baca docs Zano", openExplorer:"Explorer Zano",
+      footer1:"Dibuat untuk komunitas Zano Quest. Tidak berafiliasi dengan tim Zano. Hanya estimasi — payout sebenarnya tergantung total XP final.",
+      footer2:"Gratis dan open source (MIT)", viewCode:"lihat kodenya di GitHub",
+      copied:"Tersalin", live:"LIVE", priceLive:"live",
+      ruleType:"Ketik nama untuk mengeceknya", ruleTypeD:"Alias berisi 6–25 karakter: huruf kecil, angka, titik, dan tanda hubung.",
+      ruleLenPremium:"Panjang: {n} karakter — nama premium", ruleLenPremiumD:"Nama di bawah 6 karakter dicadangkan. Hanya diterbitkan lewat giveaway Core Team atau dijual di Alias Auction.",
+      ruleLenLong:"Panjang: {n} karakter — terlalu panjang", ruleLenLongD:"Alias maksimal 25 karakter. Pendekkan sebanyak {x}.",
+      ruleLenOk:"Panjang: {n} karakter", ruleLenOkD:"Di dalam batas 6–25 karakter.",
+      ruleUpper:"Mengandung huruf kapital", ruleUpperD:"Alias harus huruf kecil semua. Coba: {x}",
+      ruleBad:"Mengandung karakter yang tidak diizinkan", ruleBadD:"Hanya a–z, 0–9, titik, dan tanda hubung yang diizinkan. Hapus: {x}",
+      ruleCharsOk:"Karakternya bagus", ruleCharsOkD:"Hanya huruf kecil, angka, titik, dan tanda hubung.",
+      ruleEndsBad:"Diawali atau diakhiri titik/tanda hubung", ruleEndsBadD:"Awali dan akhiri nama dengan huruf atau angka.",
+      ruleEndsOk:"Awal dan akhir bersih", ruleEndsOkD:"Karakter pertama dan terakhir adalah huruf atau angka.",
+      ruleDouble:"Ada pemisah ganda (.. atau --)", ruleDoubleD:"Valid, tapi sulit dibaca dan gampang salah ketik. Pertimbangkan nama yang lebih bersih.",
+      ruleCost:"Biaya registrasi: 0,01 ZANO", ruleCostD:"Fee flat jaringan. Satu alias per wallet, dan registrasi bersifat permanen.",
+      verdictPremium:"Format valid, tapi premium: di bawah 6 karakter berarti hanya giveaway atau Alias Auction.",
+      verdictOk:"Format OK — @{name} mengikuti aturan alias. Cek ketersediaannya di bawah.",
+      verdictBad:"Belum bisa didaftarkan — perbaiki item yang ditandai di atas, atau pilih alternatif.",
+      availChecking:"Mengecek registry on-chain… ({n} lookup)",
+      availTaken:"@{name} sudah terdaftar (alamat {addr}…). Pilih alternatif atau cek Alias Auction.",
+      availFree:"@{name} tidak ditemukan di registry on-chain — kelihatannya tersedia. Wallet-mu yang mengonfirmasi saat registrasi.",
+      availError:"Tidak bisa menjangkau explorer Zano saat ini. Cek format tetap berlaku; coba lagi ketersediaannya sebentar lagi.",
+      availNeedFormat:"Perbaiki formatnya dulu — ketersediaan hanya penting untuk nama yang bisa didaftarkan.",
+      lbNone:"Tidak ada nilai XP ditemukan. Tempel baris yang memuat angka seperti \"4,500 XP\".",
+      lbUsed:"Estimasi total XP diatur ke {n} (×{m} dari batas bawah terlihat).",
+      estText:"Estimasiku di Zano Quest Season 1: {xp} XP = {share}% dari pool, sekitar {zano} ZANO (${usd}) jika total XP season berakhir di {total}. Coba kalkulatornya: https://fairusfelles.github.io/zano-quest-calculator/",
+      cardTitle:"Estimasiku di Season 1", cardSub:"Zano Quest · pool 500 ZANO", cardXp:"XP", cardShare:"bagian pool", cardAt:"jika total XP berakhir di", cardFoot:"fairusfelles.github.io/zano-quest-calculator",
+      tasks:[
+        "Hubungkan akun X-mu","Apa itu Zano? + Kuis","Fungibility + Kuis","Privasi opt-in + Kuis","Dasar privasi + Kuis",
+        "Install wallet","Alias + Kuis","Daftarkan alias-mu","Kirim transaksi pertamamu","Tokenomics + Kuis",
+        "Auditable wallets + Kuis","Intro Confidential Assets + Kuis","Mint confidential asset","Ionic Swaps + Kuis",
+        "Selesaikan offer Zano Trade","Konsensus hybrid + Kuis","Zarcanum + Kuis","Voting on-chain + Kuis"
+      ],
+      guide:[
+        {t:"Install Zano Mobile dan buat wallet", p:"Ambil Zano Mobile Wallet resmi dari Play Store atau App Store, buat wallet baru, dan tulis seed phrase-nya secara offline.", f:"Pakai ekstensi Chrome di Android? Ekstensi itu hanya menjembatani wallet desktop dengan RPC aktif — di HP akan selalu \"Wallet offline\". Aplikasi mobile punya Companion bawaan; ekstensi tidak dibutuhkan."},
+        {t:"Tunggu wallet selesai sinkron", p:"Buka wallet dan biarkan sinkronisasinya selesai (titik status hijau). Percobaan connect saat sinkronisasi akan gagal.", f:"Mengetuk Connect saat wallet masih sinkron atau terkunci memberi \"Failed to connect the wallet\" seketika. Buka kunci aplikasi dan tunggu sinkron dulu."},
+        {t:"Buka Browser bawaan aplikasi", p:"Di dalam Zano Mobile, ketuk Browser dan buka quest.zano.org di sana. Login X di browser itu bila diminta.", f:"Membuka situs quest di Chrome atau browser lain selalu gagal — hanya browser bawaan yang membawa koneksi Companion."},
+        {t:"Ketuk Connect Wallet di task Install", p:"Pergi ke quest \"Install the wallet\" dan tekan Connect Wallet.", f:"Tidak terjadi apa-apa? Muat ulang halaman di dalam browser bawaan, lalu ketuk Connect lagi."},
+        {t:"Setujui Access Request", p:"Popup meminta melihat alamat wallet dan alias-mu. Ketuk Allow — itu read-only.", f:"Popup tidak sengaja tertutup? Muat ulang dan ketuk Connect lagi; permintaannya muncul kembali."},
+        {t:"Setujui sign message", p:"Wallet memintamu menandatangani pesan yang membuktikan wallet itu milikmu. Setujui, lalu ketuk Verify di halaman quest untuk +150 XP.", f:"Langsung merah \"Failed\" tanpa prompt sign sama sekali? Wallet-mu kemungkinan belum punya alias — identitas Companion berbasis alias. Lakukan langkah berikutnya, lalu ulangi dari langkah 4."},
+        {t:"Jika connect masih gagal: daftarkan alias dulu", p:"Isi wallet dengan sedikit ZANO (fee alias 0,01 ZANO; ±5 ZANO menutup semua aksi quest), ketuk Register an alias, pilih nama 6–25 karakter, dan konfirmasi. Tunggu beberapa konfirmasi (blok ±1 menit).", f:"Saldo 0? Registrasi alias butuh fee 0,01 ZANO, jadi kirim dana dulu. Nama ditolak? Pakai pengecek di atas — huruf kecil, 6–25 karakter."},
+        {t:"Ulangi connect dan Verify", p:"Kembali di browser bawaan: Connect Wallet → Allow → sign → Verify. Quest alias, transaksi, mint, dan trade kini terverifikasi terhadap wallet terhubung ini.", f:"Masih gagal setelah alias + sinkron? Perbarui aplikasi ke versi terbaru, restart, dan coba lagi. Jika tetap, laporkan lewat kanal feedback quest — laporan bug juga menghasilkan XP."}
+      ]
+    }
   };
+  function t(key, vars){
+    var s = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key;
+    if (vars) for (var k in vars) s = s.split("{"+k+"}").join(vars[k]);
+    return s;
+  }
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    $("langEn").classList.toggle("active", LANG === "en");
+    $("langId").classList.toggle("active", LANG === "id");
+    renderTasks(); renderGuide(); renderSnapshot(); renderCalc(); renderPlanner(); renderPace(); renderAlias();
+  }
+  $("langEn").addEventListener("click", function(){ LANG = "en"; try{localStorage.setItem("zqc-lang","en");}catch(e){} applyLang(); });
+  $("langId").addEventListener("click", function(){ LANG = "id"; try{localStorage.setItem("zqc-lang","id");}catch(e){} applyLang(); });
 
-  /* ---------- Calculator ---------- */
-  var yourXp = $("yourXp"), totalXp = $("totalXp"), pool = $("pool"), price = $("price");
-  var PRESETS = [100000, 250000, 500000, 1000000];
-
-  function calc(xp, total, poolZ, priceUsd){
-    if (total <= 0 || xp < 0) return {share:0, zano:0, usd:0};
-    var share = xp / total;
-    var zano = share * poolZ;
-    return {share: share, zano: zano, usd: zano * priceUsd};
+  function toast(msg){
+    var el = $("toast"); el.textContent = msg || t("copied");
+    el.classList.add("show"); setTimeout(function(){ el.classList.remove("show"); }, 1800);
+  }
+  function copyText(text){
+    function done(){ toast(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
   }
 
+  /* ================= Calculator ================= */
+  var yourXp = $("yourXp"), totalXp = $("totalXp"), pool = $("pool"), price = $("price");
+  var PRESETS = [100000, 250000, 500000, 1000000];
+  function calc(xp, total, poolZ, priceUsd){
+    if (total <= 0 || xp < 0) return {share:0, zano:0, usd:0};
+    var share = xp / total, zano = share * poolZ;
+    return {share: share, zano: zano, usd: zano * priceUsd};
+  }
+  function currentCalc(){
+    return calc(parseFloat(yourXp.value)||0, parseFloat(totalXp.value)||0, parseFloat(pool.value)||0, parseFloat(price.value)||0);
+  }
   function renderCalc(){
-    var xp = parseFloat(yourXp.value) || 0;
-    var total = parseFloat(totalXp.value) || 0;
-    var poolZ = parseFloat(pool.value) || 0;
-    var priceUsd = parseFloat(price.value) || 0;
+    var xp = parseFloat(yourXp.value) || 0, total = parseFloat(totalXp.value) || 0;
+    var poolZ = parseFloat(pool.value) || 0, priceUsd = parseFloat(price.value) || 0;
     $("totalXpLabel").textContent = fmt(total);
     var r = calc(xp, total, poolZ, priceUsd);
     $("sharePct").textContent = (r.share * 100).toFixed(3) + "%";
@@ -337,160 +608,394 @@
     var rows = "";
     PRESETS.forEach(function(p){
       var rr = calc(xp, p, poolZ, priceUsd);
-      var hl = (p === total) ? ' class="hl"' : "";
-      rows += "<tr" + hl + "><td>" + fmt(p) + " XP</td><td>" + (rr.share*100).toFixed(3) + "%</td><td>" + fmt(rr.zano,2) + " ZANO</td><td>$" + fmt(rr.usd,2) + "</td></tr>";
+      rows += "<tr" + (p === total ? ' class="hl"' : "") + "><td>" + fmt(p) + " XP</td><td>" + (rr.share*100).toFixed(3) + "%</td><td>" + fmt(rr.zano,2) + " ZANO</td><td>$" + fmt(rr.usd,2) + "</td></tr>";
     });
     $("presetTable").innerHTML = rows;
-    var btns = $("presets").querySelectorAll("button");
-    btns.forEach(function(b){
+    $("presets").querySelectorAll("button").forEach(function(b){
       b.classList.toggle("active", parseFloat(b.getAttribute("data-v")) === total);
     });
+    renderLbRank();
   }
-  [yourXp, totalXp, pool, price].forEach(function(el){
-    el.addEventListener("input", renderCalc);
-  });
+  [yourXp, totalXp, pool, price].forEach(function(el){ el.addEventListener("input", renderCalc); });
   $("presets").addEventListener("click", function(e){
-    var b = e.target.closest("button");
-    if (!b) return;
-    totalXp.value = b.getAttribute("data-v");
-    renderCalc();
+    var b = e.target.closest("button"); if (!b) return;
+    totalXp.value = b.getAttribute("data-v"); renderCalc();
   });
-
   $("copyBtn").addEventListener("click", function(){
-    var xp = parseFloat(yourXp.value) || 0;
-    var total = parseFloat(totalXp.value) || 0;
-    var r = calc(xp, total, parseFloat(pool.value)||0, parseFloat(price.value)||0);
-    var text = "My Zano Quest Season 1 estimate: " + fmt(xp) + " XP = " + (r.share*100).toFixed(3) +
-      "% of the pool, about " + fmt(r.zano,2) + " ZANO ($" + fmt(r.usd,2) + ") if total season XP ends at " +
-      fmt(total) + ". Try the calculator: https://fairusfelles.github.io/zano-quest-calculator/";
-    function done(){
-      var t = $("toast"); t.classList.add("show");
-      setTimeout(function(){ t.classList.remove("show"); }, 1800);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, done);
-    } else {
-      var ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch(e){}
-      document.body.removeChild(ta); done();
-    }
+    var r = currentCalc();
+    copyText(t("estText", {
+      xp: fmt(parseFloat(yourXp.value)||0), share: (r.share*100).toFixed(3),
+      zano: fmt(r.zano,2), usd: fmt(r.usd,2), total: fmt(parseFloat(totalXp.value)||0)
+    }));
   });
 
-  /* ---------- XP Planner ---------- */
-  var TASKS = [
-    ["Connect your X account", 100],
-    ["What is Zano? + Quiz", 75],
-    ["Fungibility + Quiz", 75],
-    ["Opt-in privacy + Quiz", 75],
-    ["Privacy basics + Quiz", 200],
-    ["Install the wallet", 150],
-    ["Aliases + Quiz", 75],
-    ["Register your alias", 300],
-    ["Send your first transaction", 200],
-    ["Tokenomics + Quiz", 125],
-    ["Auditable wallets + Quiz", 125],
-    ["Confidential assets intro + Quiz", 200],
-    ["Mint a confidential asset", 450],
-    ["Ionic Swaps + Quiz", 125],
-    ["Complete a Zano Trade offer", 450],
-    ["Hybrid consensus + Quiz", 125],
-    ["Zarcanum + Quiz", 125],
-    ["On-chain voting + Quiz", 125]
+  /* ================= Share card ================= */
+  $("shareBtn").addEventListener("click", function(){
+    var c = $("shareCanvas"), ctx = c.getContext("2d");
+    var r = currentCalc();
+    var xp = parseFloat(yourXp.value)||0, total = parseFloat(totalXp.value)||0;
+    var g = ctx.createLinearGradient(0,0,1200,630);
+    g.addColorStop(0,"#1b2566"); g.addColorStop(0.55,"#0b1136"); g.addColorStop(1,"#070b24");
+    ctx.fillStyle = g; ctx.fillRect(0,0,1200,630);
+    ctx.strokeStyle = "#26307a"; ctx.lineWidth = 3; ctx.strokeRect(24,24,1152,582);
+    // mark
+    var mg = ctx.createLinearGradient(70,60,150,140);
+    mg.addColorStop(0,"#8b5cf6"); mg.addColorStop(1,"#38bdf8");
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(70,60,84,84,22); else ctx.rect(70,60,84,84);
+    ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "900 52px Arial"; ctx.textAlign = "center";
+    ctx.fillText("Z", 112, 122);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#eef0ff"; ctx.font = "800 44px Arial";
+    ctx.fillText(t("cardTitle"), 180, 112);
+    ctx.fillStyle = "#a78bfa"; ctx.font = "700 30px Arial";
+    ctx.fillText(t("cardSub"), 180, 156);
+    // big payout
+    ctx.fillStyle = "#a7aede"; ctx.font = "700 26px Arial";
+    ctx.fillText(t("yourPayout").toUpperCase(), 70, 270);
+    ctx.fillStyle = "#a78bfa"; ctx.font = "900 110px Arial";
+    ctx.fillText(fmt(r.zano,2) + " ZANO", 66, 382);
+    ctx.fillStyle = "#eef0ff"; ctx.font = "800 44px Arial";
+    ctx.fillText("$" + fmt(r.usd,2) + " USD", 70, 452);
+    // stats row
+    ctx.fillStyle = "#a7aede"; ctx.font = "700 25px Arial";
+    ctx.fillText(fmt(xp) + " " + t("cardXp") + "  ·  " + (r.share*100).toFixed(3) + "% " + t("cardShare") + "  ·  " + t("cardAt") + " " + fmt(total) + " XP", 70, 520);
+    ctx.fillStyle = "#8b5cf6"; ctx.font = "700 27px Arial";
+    ctx.fillText(t("cardFoot"), 70, 578);
+    c.toBlob(function(blob){
+      if (!blob) return;
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "zano-quest-estimate.png";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      toast(t("copied") === "Copied" ? "Card downloaded" : "Kartu terunduh");
+    }, "image/png");
+  });
+
+  /* ================= Leaderboard ================= */
+  var SNAPSHOT = [
+    ["@keemdhk", 4500], ["@numeris24", 4400], ["@maximiliam_ids", 2625], ["@rollingkhay", 2275], ["@kaajja48136", 2000]
   ];
-  var list = $("taskList");
-  TASKS.forEach(function(t, i){
-    var label = document.createElement("label");
-    label.className = "task";
-    label.innerHTML = '<input type="checkbox" checked data-i="' + i + '"><span class="t">' + t[0] + '</span><span class="xp">+' + t[1] + ' XP</span>';
-    list.appendChild(label);
+  var parsedXp = [];
+  function renderSnapshot(){
+    var xp = parseFloat(yourXp.value) || 0;
+    var rows = "", inserted = false;
+    SNAPSHOT.forEach(function(s, i){
+      if (!inserted && xp > s[1]){ rows += '<tr class="me"><td>—</td><td>' + t("youLabel") + "</td><td>" + fmt(xp) + " XP</td></tr>"; inserted = true; }
+      rows += "<tr><td>" + (i+1) + "</td><td>" + s[0] + "</td><td>" + fmt(s[1]) + " XP</td></tr>";
+    });
+    if (!inserted) rows += '<tr class="me"><td>—</td><td>' + t("youLabel") + "</td><td>" + fmt(xp) + " XP</td></tr>";
+    $("snapshotTable").innerHTML = rows;
+  }
+  function parseLeaderboard(text){
+    var out = [];
+    text.split(/\n+/).forEach(function(line){
+      var m = line.match(/([\d][\d,\.]*)\s*XP/i);
+      var v = null;
+      if (m) v = parseFloat(m[1].replace(/,/g, ""));
+      else {
+        var nums = line.match(/\d[\d,\.]*/g);
+        if (nums && nums.length){
+          // take the largest plausible XP number in the line (handles digits inside handles)
+          var cand = nums.map(function(s){ return parseFloat(s.replace(/,/g,"")); }).filter(function(x){ return x >= 50; });
+          if (cand.length) v = Math.max.apply(null, cand);
+        }
+      }
+      if (v !== null && isFinite(v) && v > 0) out.push(Math.round(v));
+    });
+    out.sort(function(a,b){ return b - a; });
+    return out;
+  }
+  function renderLbRank(){
+    if (!parsedXp.length) return;
+    var xp = parseFloat(yourXp.value) || 0;
+    var above = parsedXp.filter(function(v){ return v > xp; }).length;
+    $("lbRank").textContent = "#" + (above + 1) + " / " + parsedXp.length;
+  }
+  function applyParsed(list){
+    parsedXp = list;
+    var wrap = $("parsedChips");
+    if (!list.length){
+      wrap.innerHTML = ""; $("lbResults").style.display = "none";
+      toast(t("lbNone")); return;
+    }
+    wrap.innerHTML = list.map(function(v){ return '<span class="chip">' + fmt(v) + " XP</span>"; }).join("");
+    var floor = list.reduce(function(a,b){ return a+b; }, 0);
+    $("lbFloor").textContent = fmt(floor) + " XP";
+    $("lbCount").textContent = String(list.length);
+    $("lbResults").style.display = "block";
+    renderLbRank();
+  }
+  $("parseBtn").addEventListener("click", function(){ applyParsed(parseLeaderboard($("pasteBox").value)); });
+  $("useSnapshotBtn").addEventListener("click", function(){
+    $("pasteBox").value = SNAPSHOT.map(function(s){ return s[0] + " " + fmt(s[1]) + " XP"; }).join("\n");
+    applyParsed(SNAPSHOT.map(function(s){ return s[1]; }));
+  });
+  $("lbScenarios").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b || !parsedXp.length) return;
+    var mult = parseFloat(b.getAttribute("data-mult"));
+    var floor = parsedXp.reduce(function(a,x){ return a+x; }, 0);
+    var est = Math.min(2000000, Math.max(10000, Math.round(floor * mult)));
+    totalXp.value = est;
+    $("paceTotal").value = est;
+    renderCalc(); renderPace();
+    toast(t("lbUsed", {n: fmt(est), m: mult}));
   });
 
-  function renderPlanner(){
-    var boxes = list.querySelectorAll("input[type=checkbox]");
-    var sum = 0, checked = 0;
-    boxes.forEach(function(b){
-      var on = b.checked;
-      b.closest(".task").classList.toggle("done", on);
-      if (on){ sum += TASKS[parseInt(b.getAttribute("data-i"),10)][1]; checked++; }
+  /* ================= Planner ================= */
+  var TASK_XP = [100,75,75,75,200,150,75,300,200,125,125,200,450,125,450,125,125,125];
+  var taskState = TASK_XP.map(function(){ return true; });
+  function renderTasks(){
+    var list = $("taskList"); list.innerHTML = "";
+    var names = t("tasks");
+    TASK_XP.forEach(function(xp, i){
+      var label = document.createElement("label");
+      label.className = "task" + (taskState[i] ? " done" : "");
+      label.innerHTML = '<input type="checkbox" data-i="' + i + '"' + (taskState[i] ? " checked" : "") + '><span class="t">' + names[i] + '</span><span class="xp">+' + xp + ' XP</span>';
+      list.appendChild(label);
     });
-    var all = checked === TASKS.length;
-    if (all) sum += 1000;
-    $("bonusBox").classList.toggle("show", all);
-    // content
-    var mult = parseFloat($("followerTier").value);
-    var base = parseFloat($("contentTier").value);
-    var per = base * mult;
-    $("xpPerPost").textContent = fmt(per) + " XP";
-    $("xp5").textContent = fmt(per*5) + " XP";
-    $("xp1020").textContent = fmt(per*10) + " / " + fmt(per*20);
-    var posts = parseInt($("postCount").value, 10) || 0;
-    if (posts < 0) posts = 0;
-    sum += per * posts;
-    $("plannerTotal").textContent = fmt(sum) + " XP";
-    yourXp.value = Math.round(sum);
-    renderCalc();
   }
-  list.addEventListener("change", renderPlanner);
+  function plannerSum(){
+    var sum = 0, checked = 0;
+    taskState.forEach(function(on, i){ if (on){ sum += TASK_XP[i]; checked++; } });
+    var all = checked === TASK_XP.length;
+    if (all) sum += 1000;
+    var per = parseFloat($("contentTier").value) * parseFloat($("followerTier").value);
+    var posts = Math.max(0, parseInt($("postCount").value, 10) || 0);
+    return {sum: sum + per * posts, all: all, per: per, posts: posts};
+  }
+  function renderPlanner(){
+    var p = plannerSum();
+    $("bonusBox").classList.toggle("show", p.all);
+    $("xpPerPost").textContent = fmt(p.per) + " XP";
+    $("xp5").textContent = fmt(p.per*5) + " XP";
+    $("xp1020").textContent = fmt(p.per*10) + " / " + fmt(p.per*20);
+    $("plannerTotal").textContent = fmt(p.sum) + " XP";
+    yourXp.value = Math.round(p.sum);
+    renderCalc(); renderPace(); renderSnapshot();
+  }
+  $("taskList").addEventListener("change", function(e){
+    var b = e.target.closest("input[type=checkbox]"); if (!b) return;
+    taskState[parseInt(b.getAttribute("data-i"),10)] = b.checked;
+    renderTasks(); renderPlanner();
+  });
   ["followerTier","contentTier","postCount"].forEach(function(id){
     $(id).addEventListener("input", renderPlanner);
     $(id).addEventListener("change", renderPlanner);
   });
 
-  /* ---------- Alias checker ---------- */
+  /* ================= Pace planner ================= */
+  var DEADLINE = Date.UTC(2026, 11, 31, 16, 4, 0);
+  function renderPace(){
+    var now = Date.now();
+    var diff = DEADLINE - now;
+    var closed = diff <= 0;
+    if (closed) diff = 0;
+    var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000),
+        m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
+    $("cdD").textContent = d; $("cdH").textContent = h; $("cdM").textContent = m; $("cdS").textContent = s;
+    var total = parseFloat($("paceTotal").value) || 0;
+    $("paceTotalLabel").textContent = fmt(total);
+    var target = parseFloat($("targetZano").value) || 0;
+    var poolZ = parseFloat(pool.value) || 0;
+    var planned = plannerSum().sum;
+    var req = poolZ > 0 ? Math.ceil(target / poolZ * total) : 0;
+    var daysLeft = Math.max(diff / 86400000, 0);
+    var still = Math.max(0, req - planned);
+    var perDay = daysLeft > 0 ? still / daysLeft : 0;
+    $("reqXp").textContent = fmt(req) + " XP";
+    $("xpPerDay").textContent = closed ? "—" : fmt(Math.ceil(perDay)) + " XP";
+    $("stillNeeded").textContent = fmt(still) + " XP";
+    var v = $("paceVerdict");
+    if (closed) v.textContent = t("paceClosed");
+    else if (still === 0) v.textContent = t("paceOk");
+    else if (perDay > 400) v.textContent = t("paceHard");
+    else v.textContent = t("paceMid");
+  }
+  $("paceTotal").addEventListener("input", renderPace);
+  $("targetZano").addEventListener("input", renderPace);
+  setInterval(renderPace, 1000);
+
+  /* ================= Alias checker + suggester ================= */
   var aliasInput = $("aliasInput");
+  function aliasValid(name){
+    return name.length >= 6 && name.length <= 25 && /^[a-z0-9.\-]+$/.test(name) && !/^[.\-]/.test(name) && !/[.\-]$/.test(name);
+  }
+  function suggestAliases(raw){
+    var base = raw.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9.\-]/g, "").replace(/^[.\-]+/, "").replace(/[.\-]+$/, "");
+    var out = [];
+    function push(x){
+      x = x.replace(/^[.\-]+/, "").replace(/[.\-]+$/, "").slice(0, 25).replace(/[.\-]+$/, "");
+      if (aliasValid(x) && out.indexOf(x) === -1 && x !== raw.replace(/^@/, "")) out.push(x);
+    }
+    if (base){
+      push(base);
+      [".zano", "-zano", ".quest", "-quest", "2026", "01", "1", ".id", "-id", "x", "pro", ".real"].forEach(function(suf){ push(base + suf); });
+      ["the", "its", "mr", "im"].forEach(function(pre){ push(pre + base); push(pre + "." + base); });
+      if (base.length < 6){ push(base + "zano"); push(base + ".zano"); push(base + "2026"); }
+      if (base.length > 25){ push(base.slice(0, 25)); push(base.slice(0, 20)); }
+      var clean = base.replace(/(\.\.|\-\-|\.\-|\-\.)/g, ".");
+      push(clean);
+    }
+    return out.slice(0, 8);
+  }
   function renderAlias(){
     var raw = aliasInput.value.trim();
     var name = raw.replace(/^@/, "");
     $("aliasPreview").textContent = name || "yourname";
-    var rules = [];
-    var len = name.length;
+    var rules = [], len = name.length;
     var charsetOk = /^[a-z0-9.\-]+$/.test(name);
     var hasUpper = /[A-Z]/.test(name);
     var badChars = name.replace(/[a-z0-9.\-A-Z]/g, "");
-    var startsEndsOk = name.length > 0 && !/^[.\-]/.test(name) && !/[.\-]$/.test(name);
+    var startsEndsOk = len > 0 && !/^[.\-]/.test(name) && !/[.\-]$/.test(name);
     var noDouble = !/(\.\.|\-\-|\.\-|\-\.)/.test(name);
-
     if (len === 0){
-      rules.push(["warn","Type a name to check it","Aliases are 6–25 characters: lowercase letters, digits, dots and hyphens."]);
+      rules.push(["warn", t("ruleType"), t("ruleTypeD")]);
     } else {
-      if (len < 6) rules.push(["warn","Length: " + len + " characters — premium name","Names under 6 characters are reserved. They are issued only through Core Team giveaways or sold on the Alias Auction."]);
-      else if (len > 25) rules.push(["fail","Length: " + len + " characters — too long","Aliases can be at most 25 characters. Shorten it by " + (len-25) + "."]);
-      else rules.push(["pass","Length: " + len + " characters","Within the 6–25 character limit."]);
-      if (hasUpper) rules.push(["fail","Contains uppercase letters","Aliases must be all lowercase. Try: " + name.toLowerCase()]);
-      else if (badChars.length) rules.push(["fail","Contains characters that are not allowed","Only a–z, 0–9, dots and hyphens are allowed. Remove: " + badChars.split("").join(" ")]);
-      else if (charsetOk) rules.push(["pass","Characters look good","Only lowercase letters, digits, dots and hyphens."]);
-      if (len > 0 && !startsEndsOk) rules.push(["fail","Starts or ends with a dot or hyphen","Begin and end the name with a letter or digit."]);
-      else if (len > 0) rules.push(["pass","Starts and ends cleanly","First and last characters are letters or digits."]);
-      if (len > 0 && !noDouble) rules.push(["warn","Has doubled separators (.. or --)","Valid, but hard to read and easy to mistype. Consider a cleaner name."]);
-      rules.push(["pass","Registration cost: 0.01 ZANO","The flat network fee. One alias per wallet, and registration is permanent."]);
+      if (len < 6) rules.push(["warn", t("ruleLenPremium",{n:len}), t("ruleLenPremiumD")]);
+      else if (len > 25) rules.push(["fail", t("ruleLenLong",{n:len}), t("ruleLenLongD",{x:len-25})]);
+      else rules.push(["pass", t("ruleLenOk",{n:len}), t("ruleLenOkD")]);
+      if (hasUpper) rules.push(["fail", t("ruleUpper"), t("ruleUpperD",{x:name.toLowerCase()})]);
+      else if (badChars.length) rules.push(["fail", t("ruleBad"), t("ruleBadD",{x:badChars.split("").join(" ")})]);
+      else if (charsetOk) rules.push(["pass", t("ruleCharsOk"), t("ruleCharsOkD")]);
+      if (!startsEndsOk) rules.push(["fail", t("ruleEndsBad"), t("ruleEndsBadD")]);
+      else rules.push(["pass", t("ruleEndsOk"), t("ruleEndsOkD")]);
+      if (!noDouble) rules.push(["warn", t("ruleDouble"), t("ruleDoubleD")]);
+      rules.push(["pass", t("ruleCost"), t("ruleCostD")]);
     }
-    var html = "";
-    rules.forEach(function(r){
+    $("aliasRules").innerHTML = rules.map(function(r){
       var icon = r[0] === "pass" ? "✓" : (r[0] === "warn" ? "!" : "✕");
-      html += '<div class="rule ' + r[0] + '"><span class="ic">' + icon + '</span><span>' + r[1] + "<small>" + r[2] + "</small></span></div>";
-    });
-    $("aliasRules").innerHTML = html;
-    var v = $("aliasVerdict");
-    v.className = "verdict";
+      return '<div class="rule ' + r[0] + '"><span class="ic">' + icon + '</span><span>' + r[1] + "<small>" + r[2] + "</small></span></div>";
+    }).join("");
+    var v = $("aliasVerdict"); v.className = "verdict";
+    var valid = aliasValid(name);
     if (len > 0){
-      if (len < 6 && charsetOk && !hasUpper){
-        v.className = "verdict premium";
-        v.textContent = "Valid format, but premium: under 6 characters means giveaway or Alias Auction only.";
-      } else if (len >= 6 && len <= 25 && charsetOk && startsEndsOk){
-        v.className = "verdict ok";
-        v.textContent = "Format OK — @" + name + " follows the alias rules. Availability is checked in the wallet.";
-      } else {
-        v.className = "verdict bad";
-        v.textContent = "Not registrable yet — fix the items marked above.";
-      }
+      if (len < 6 && charsetOk && !hasUpper){ v.className = "verdict premium"; v.textContent = t("verdictPremium"); }
+      else if (valid){ v.className = "verdict ok"; v.textContent = t("verdictOk",{name:name}); }
+      else { v.className = "verdict bad"; v.textContent = t("verdictBad"); }
     }
+    var sugg = (!valid && len > 0) ? suggestAliases(name) : [];
+    $("suggWrap").style.display = sugg.length ? "block" : "none";
+    $("suggList").innerHTML = sugg.map(function(s){
+      return '<span class="chip">@' + s + '<button type="button" data-copy="' + s + '">' + (LANG === "id" ? "Salin" : "Copy") + "</button></span>";
+    }).join("");
+    $("availVerdict").className = "verdict";
   }
   aliasInput.addEventListener("input", renderAlias);
+  $("suggList").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-copy]"); if (!b) return;
+    aliasInput.value = b.getAttribute("data-copy");
+    copyText(b.getAttribute("data-copy"));
+    renderAlias();
+  });
+
+  /* Live alias availability: binary search over the explorer's sorted registry */
+  var EXPLORER = "https://explorer.zano.org/api";
+  function explorerGet(path){
+    return fetch(EXPLORER + path, {headers: {"Accept": "application/json"}}).then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+  var aliasCountCache = null;
+  function getAliasCount(){
+    if (aliasCountCache !== null) return Promise.resolve(aliasCountCache);
+    return explorerGet("/get_info/4294967295").then(function(d){
+      aliasCountCache = d.result.alias_count;
+      return aliasCountCache;
+    });
+  }
+  function aliasAt(off){
+    return explorerGet("/get_aliases/" + off + "/1").then(function(d){
+      return (d && d.length) ? d[0] : null;
+    });
+  }
+  function checkAvailability(name){
+    var lookups = 0;
+    return getAliasCount().then(function(count){
+      var lo = 0, hi = count;
+      function step(){
+        if (lo >= hi) return Promise.resolve(null);
+        var mid = Math.floor((lo + hi) / 2);
+        lookups++;
+        $("availVerdict").textContent = t("availChecking", {n: lookups});
+        return aliasAt(mid).then(function(entry){
+          if (!entry){ hi = mid; return step(); }
+          if (entry.alias === name) return entry;
+          if (entry.alias < name) lo = mid + 1; else hi = mid;
+          return step();
+        });
+      }
+      return step().then(function(found){
+        if (found) return found;
+        // guard against collation quirks: scan a small window around the insertion point
+        var start = Math.max(0, lo - 3);
+        return explorerGet("/get_aliases/" + start + "/7").then(function(win){
+          var hit = (win || []).filter(function(e){ return e.alias === name; })[0];
+          return hit || null;
+        });
+      });
+    });
+  }
+  $("checkAvailBtn").addEventListener("click", function(){
+    var name = aliasInput.value.trim().replace(/^@/, "");
+    var v = $("availVerdict");
+    if (!aliasValid(name)){
+      v.className = "verdict bad"; v.textContent = t("availNeedFormat"); return;
+    }
+    var btn = $("checkAvailBtn"); btn.disabled = true;
+    v.className = "verdict info"; v.textContent = t("availChecking", {n: 0});
+    checkAvailability(name).then(function(found){
+      btn.disabled = false;
+      if (found){
+        v.className = "verdict bad";
+        v.textContent = t("availTaken", {name: name, addr: found.address.slice(0, 14)});
+      } else {
+        v.className = "verdict ok";
+        v.textContent = t("availFree", {name: name});
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      v.className = "verdict premium";
+      v.textContent = t("availError");
+    });
+  });
+
+  /* ================= Guide ================= */
+  function renderGuide(){
+    $("guideSteps").innerHTML = t("guide").map(function(s, i){
+      return '<div class="step"><span class="n">' + (i+1) + '</span><div><h3>' + s.t + "</h3><p>" + s.p + '</p><div class="fail"><b>' + (LANG === "id" ? "Jika gagal:" : "If it fails:") + "</b> " + s.f + "</div></div></div>";
+    }).join("");
+  }
+
+  /* ================= Live price & stats ================= */
+  function loadLive(){
+    explorerGet("/price").then(function(d){
+      if (d && d.success && d.data && d.data.usd){
+        price.value = Number(d.data.usd).toFixed(2);
+        $("priceLiveTag").textContent = "· " + t("priceLive");
+        var chg = d.data.usd_24h_change;
+        var pill = $("pricePill");
+        pill.style.display = "inline-flex";
+        $("pricePillText").innerHTML = t("live") + " · 1 ZANO = $" + Number(d.data.usd).toFixed(2) +
+          ' <span class="chg ' + (chg < 0 ? "neg" : "pos") + '">' + (chg >= 0 ? "+" : "") + Number(chg).toFixed(1) + "% 24h</span>";
+        renderCalc();
+      }
+    }).catch(function(){});
+    explorerGet("/get_info/4294967295").then(function(d){
+      if (d && d.result){
+        if (d.result.height) $("statHeight").textContent = fmt(d.result.height);
+        if (d.result.alias_count) { $("statAliases").textContent = fmt(d.result.alias_count); aliasCountCache = d.result.alias_count; }
+      }
+    }).catch(function(){});
+  }
 
   /* init */
-  renderPlanner();
-  renderAlias();
+  applyLang();
+  loadLive();
 })();
 </script>
 </body>
