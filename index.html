@@ -199,10 +199,10 @@
       <thead><tr><th>#</th><th data-i18n="lbUser">User</th><th>XP</th></tr></thead>
       <tbody id="snapshotTable"></tbody>
     </table>
-    <p class="note"><span data-i18n="snapshotNote">Public snapshot from quest.zano.org, Dec 2, 2026 (top 5 only).</span> <a href="https://quest.zano.org/leaderboard" target="_blank" rel="noopener" style="color:var(--purple2)" data-i18n="seeLive">See the live leaderboard</a></p>
+    <p class="note"><span data-i18n="snapshotNote">Public snapshot from quest.zano.org, Dec 3, 2026 (top 5 only).</span> <a href="https://quest.zano.org/leaderboard" target="_blank" rel="noopener" style="color:var(--purple2)" data-i18n="seeLive">See the live leaderboard</a></p>
 
     <label for="pasteBox" data-i18n="pasteLabel">Paste leaderboard rows (one per line, XP numbers are picked out automatically)</label>
-    <textarea id="pasteBox" placeholder="@keemdhk 4,500 XP&#10;@numeris24 4,400 XP&#10;@maximiliam_ids 2,625 XP"></textarea>
+    <textarea id="pasteBox" placeholder="@keemdhk 4,500 XP&#10;@20iqdegen 4,425 XP&#10;@numeris24 4,425 XP"></textarea>
     <div class="btn-row">
       <button class="btn" id="parseBtn" type="button" data-i18n="parseBtn">Estimate from pasted rows</button>
       <button class="btn ghost" id="useSnapshotBtn" type="button" data-i18n="useSnapshot">Use snapshot top 5</button>
@@ -370,7 +370,7 @@
       shareNote:"The share card is a 1200×630 image of your estimate, ready to attach to an X post.",
       lbTitle:"Leaderboard & total-XP estimator",
       lbSub:"The quest backend requires sign-in, so there is no public live feed. Below is the public snapshot from the quest landing page, plus a paste helper: copy leaderboard rows from the site and the tool estimates the visible total and your rank.",
-      lbUser:"User", youLabel:"You", snapshotNote:"Public snapshot from quest.zano.org, Dec 2, 2026 (top 5 only).", seeLive:"See the live leaderboard",
+      lbUser:"User", youLabel:"You", snapshotNote:"Public snapshot from quest.zano.org, Dec 3, 2026 (top 5 only).", seeLive:"See the live leaderboard",
       pasteLabel:"Paste leaderboard rows (one per line, XP numbers are picked out automatically)",
       parseBtn:"Estimate from pasted rows", useSnapshot:"Use snapshot top 5",
       visibleTotal:"Visible total (floor)", yourRank:"Your rank among pasted", entries:"Entries parsed",
@@ -469,7 +469,7 @@
       shareNote:"Kartu share adalah gambar 1200×630 berisi estimasimu, siap dilampirkan ke post X.",
       lbTitle:"Estimator leaderboard & total XP",
       lbSub:"Backend quest butuh login, jadi tidak ada feed publik live. Di bawah ini snapshot publik dari landing page quest, plus helper paste: salin baris leaderboard dari situsnya dan tool akan mengestimasi total yang terlihat dan peringkatmu.",
-      lbUser:"Pengguna", youLabel:"Kamu", snapshotNote:"Snapshot publik dari quest.zano.org, 2 Des 2026 (top 5 saja).", seeLive:"Lihat leaderboard live",
+      lbUser:"Pengguna", youLabel:"Kamu", snapshotNote:"Snapshot publik dari quest.zano.org, 3 Des 2026 (top 5 saja).", seeLive:"Lihat leaderboard live",
       pasteLabel:"Tempel baris leaderboard (satu per baris, angka XP diambil otomatis)",
       parseBtn:"Estimasi dari baris tempelan", useSnapshot:"Pakai snapshot top 5",
       visibleTotal:"Total terlihat (batas bawah)", yourRank:"Peringkatmu di tempelan", entries:"Entri ter-parse",
@@ -677,7 +677,7 @@
 
   /* ================= Leaderboard ================= */
   var SNAPSHOT = [
-    ["@keemdhk", 4500], ["@numeris24", 4400], ["@maximiliam_ids", 2625], ["@rollingkhay", 2275], ["@kaajja48136", 2000]
+    ["@keemdhk", 4500], ["@20iqdegen", 4425], ["@numeris24", 4425], ["@yarikGGGG", 4425], ["@Mahrusfelles", 4425]
   ];
   var parsedXp = [];
   function renderSnapshot(){
